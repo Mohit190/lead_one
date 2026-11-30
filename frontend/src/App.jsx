@@ -1,7 +1,9 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {Activity,ArrowUpRight,Bell,BrainCircuit,Building2,ChartNoAxesCombined,ChevronDown,CircleHelp,Command,Download,FileText,Flame,Globe2,House,Layers3,Mail,Menu,Moon,Plus,Search,Send,Settings,ShieldCheck,Sparkles,Target,Users,Workflow,Zap,CheckCircle2,Clock3,X,RefreshCw,BarChart3,BriefcaseBusiness,Database,ClipboardList,HandCoins,TrendingUp,Play,Filter} from "lucide-react";
 import {AreaChart,Area,ResponsiveContainer,Tooltip,XAxis,YAxis,CartesianGrid,LineChart,Line} from "recharts";
-const API="http://localhost:8000/api";
+const API=(
+  import.meta.env.VITE_API_URL || "http://localhost:8000"
+).replace(/\/$/, "") + "/api";
 const nav=[["Dashboard",House],["Lead Research",Search],["Company Intel",Building2],["Lead Scoring",Target],["Proposal Generator",FileText],["Follow-up Agent",Send],["CRM Manager",Database],["Analytics",ChartNoAxesCombined],["Reports",ClipboardList],["Settings",Settings],["Integrations",Workflow],["Billing",HandCoins]];
 const agents=[["Lead Research","Discovers and enriches prospects","research",Search,"#45bfff"],["Company Intel","Analyzes company fit and signals","intelligence",Building2,"#31baff"],["Lead Scoring","Ranks prospects by sales readiness","score",Target,"#ffc45c"],["Proposal Generator","Creates tailored sales proposals","proposal",FileText,"#a88aff"],["Follow-up Agent","Prepares timely follow-up messages","followup",Send,"#54c9ff"],["CRM Manager","Keeps records and activity in sync","crm",Users,"#48d8b0"]];
 const trend=[{d:"Oct 22",leads:1100,qualified:650,won:300},{d:"Oct 29",leads:1900,qualified:1100,won:500},{d:"Nov 05",leads:1400,qualified:1300,won:700},{d:"Nov 12",leads:2400,qualified:2000,won:1000},{d:"Nov 16",leads:2200,qualified:1700,won:900},{d:"Nov 20",leads:2900,qualified:2200,won:1100}];
